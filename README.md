@@ -13,6 +13,8 @@ npm run dev
 
 Then open the local URL Vite prints (usually `http://localhost:5173`).
 
+Production builds are installable as a PWA (service worker + web app manifest via `vite-plugin-pwa`).
+
 ## Rules (short)
 
 - Deck: standard 52-card deck minus red face cards and red aces (44 cards).
