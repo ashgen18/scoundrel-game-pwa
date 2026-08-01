@@ -1,34 +1,67 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { GameBoard } from './components/GameBoard'
+import { GameOver } from './components/GameOver'
+import { HowToPlay } from './components/HowToPlay'
+import { StartScreen } from './components/StartScreen'
+import {
+  avoidRoom,
+  cancelCombat,
+  fightBarehandedAction,
+  fightWithWeapon,
+  selectCard,
+  startGame,
+} from './game/engine'
+import type { GameState } from './game/types'
 import './App.css'
 
+type Screen = 'title' | 'play'
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [screen, setScreen] = useState<Screen>('title')
+  const [state, setState] = useState<GameState | null>(null)
+  const [showHowTo, setShowHowTo] = useState(false)
+
+  const begin = () => {
+    setState(startGame())
+    setScreen('play')
+  }
+
+  const quit = () => {
+    setScreen('title')
+    setState(null)
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className="app">
+      {screen === 'title' && (
+        <StartScreen onStart={begin} onHowTo={() => setShowHowTo(true)} />
+      )}
+
+      {screen === 'play' && state && (
+        <>
+          <GameBoard
+            state={state}
+            onSelectCard={(id) => setState((s) => (s ? selectCard(s, id) : s))}
+            onAvoid={() => setState((s) => (s ? avoidRoom(s) : s))}
+            onFightWeapon={() => setState((s) => (s ? fightWithWeapon(s) : s))}
+            onFightBare={() => setState((s) => (s ? fightBarehandedAction(s) : s))}
+            onCancelCombat={() => setState((s) => (s ? cancelCombat(s) : s))}
+            onHowTo={() => setShowHowTo(true)}
+            onQuit={quit}
+          />
+          {(state.phase === 'won' || state.phase === 'lost') && state.score !== null && (
+            <GameOver
+              won={state.phase === 'won'}
+              score={state.score}
+              onRestart={begin}
+              onHome={quit}
+            />
+          )}
+        </>
+      )}
+
+      {showHowTo && <HowToPlay onClose={() => setShowHowTo(false)} />}
+    </div>
   )
 }
 

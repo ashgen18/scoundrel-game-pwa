@@ -1,21 +1,34 @@
-# React + TypeScript + Vite
+# Scoundrel
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A browser implementation of **Scoundrel**, the solo rogue-like card game by Zach Gage and Kurt Bieg (2011).
 
-While this project uses React, Vite supports many popular JS frameworks. [See all the supported frameworks](https://vitejs.dev/guide/#scaffolding-your-first-vite-project).
+Survive a 44-card dungeon: face monsters, equip weapons, drink potions, and clear every card without your health hitting zero.
 
-## Deploy Your Own
+## Play
 
-Deploy your own Vite project with Vercel.
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/examples/tree/main/framework-boilerplates/vite-react&template=vite-react)
-
-_Live Example: https://vite-react-example.vercel.app_
-
-### Deploying From Your Terminal
-
-You can deploy your new Vite project with a single command from your terminal using [Vercel CLI](https://vercel.com/download):
-
-```shell
-$ vercel
+```bash
+npm install
+npm run dev
 ```
+
+Then open the local URL Vite prints (usually `http://localhost:5173`).
+
+## Rules (short)
+
+- Deck: standard 52-card deck minus red face cards and red aces (44 cards).
+- Start with 20 health.
+- Each room: four face-up cards. Resolve three; the fourth carries over.
+- **♠♣ Monsters** deal damage equal to value (J=11 … A=14).
+- **♦ Weapons** reduce damage; after a kill, only monsters of value ≤ last kill can be fought with that weapon.
+- **♥ Potions** heal (cap 20); only the first potion each room has effect.
+- Flee a room to bury it under the dungeon — never two rooms in a row.
+- Win by clearing the dungeon. Lose at 0 health.
+
+## Scripts
+
+| Command       | Description              |
+| ------------- | ------------------------ |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Typecheck and production build |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Preview the production build |
