@@ -13,7 +13,26 @@ npm run dev
 
 Then open the local URL Vite prints (usually `http://localhost:5173`).
 
-Production builds are installable as a PWA (service worker + web app manifest via `vite-plugin-pwa`).
+## Offline PWA
+
+Production builds are a full offline Progressive Web App:
+
+- Service worker precaches JS, CSS, HTML, icons, and self-hosted fonts
+- No Google Fonts or other network dependencies at runtime
+- SPA navigations fall back to `index.html` while offline
+- An “Offline” badge appears when the browser has no network
+
+### Install & verify offline
+
+```bash
+npm run build
+npm run preview
+```
+
+1. Open the preview URL once **online** so the service worker can install and precache assets.
+2. In DevTools → Application → Service Workers, confirm the worker is active.
+3. Switch to Offline (Network tab → Offline, or turn off Wi‑Fi) and reload — the game should still load and play.
+4. Optionally install via the browser “Install app” / Add to Home Screen prompt, then open the installed app with the network off.
 
 ## Rules (short)
 
@@ -28,9 +47,9 @@ Production builds are installable as a PWA (service worker + web app manifest vi
 
 ## Scripts
 
-| Command       | Description              |
-| ------------- | ------------------------ |
-| `npm run dev` | Start the Vite dev server |
-| `npm run build` | Typecheck and production build |
-| `npm run lint` | Run ESLint |
-| `npm run preview` | Preview the production build |
+| Command         | Description                         |
+| --------------- | ----------------------------------- |
+| `npm run dev`   | Start the Vite dev server           |
+| `npm run build` | Typecheck and production build      |
+| `npm run lint`  | Run ESLint                          |
+| `npm run preview` | Preview the production build (PWA) |
