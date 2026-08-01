@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { GameBoard } from './components/GameBoard'
 import { GameOver } from './components/GameOver'
 import { HowToPlay } from './components/HowToPlay'
+import { OfflineBadge } from './components/OfflineBadge'
 import { StartScreen } from './components/StartScreen'
 import {
   avoidRoom,
@@ -33,6 +34,8 @@ function App() {
 
   return (
     <div className="app">
+      <OfflineBadge />
+
       {screen === 'title' && (
         <StartScreen onStart={begin} onHowTo={() => setShowHowTo(true)} />
       )}
